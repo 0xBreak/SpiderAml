@@ -308,7 +308,7 @@ npm run dev                    # http://localhost:3000
 - [ ] Больше официальных источников, включая списки изъятий NBCTF Израиля
 - [ ] Реестр в других сетях; владелец переводится на мультисиг до любого деплоя в mainnet
 
-Подробности: [`docs/ROADMAP.md`](docs/ROADMAP.md) · проектные решения: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+Подробности: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Отказ от ответственности
 

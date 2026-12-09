@@ -309,7 +309,7 @@ Without `DATA_URL` the site runs on generated demo data, so every page can be op
 - [ ] More official sources, including the Israeli NBCTF seizure lists
 - [ ] Registry on more networks; owner moved to a multisig before any mainnet deployment
 
-Details: [`docs/ROADMAP.md`](docs/ROADMAP.md) · design decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md).
+Details: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Disclaimer
 
