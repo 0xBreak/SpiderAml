@@ -42,3 +42,10 @@ describe("short", () => {
     expect(short("abc")).toBe("abc");
   });
 });
+
+describe("unknown locale", () => {
+  it("falls back to Russian instead of throwing (a bot can ask for any /xx path)", () => {
+    // @ts-expect-error a locale the site does not have
+    expect(usd(1234, false, "xx")).toBe(usd(1234, false, "ru"));
+  });
+});
