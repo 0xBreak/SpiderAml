@@ -8,18 +8,19 @@ const dev = process.env.NODE_ENV !== "production";
 const ga = !!process.env.NEXT_PUBLIC_GA_ID?.trim();
 
 // Browser may talk only to us, to the testnet RPC for the send page, to Cloudflare Web Analytics, and load token icons.
-const csp = [
+const cspFor = (frameAncestors) => [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${ga ? " https://www.googletagmanager.com" : ""}${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
   `connect-src 'self' https://sepolia-rollup.arbitrum.io https://cloudflareinsights.com${ga ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : ""}${dev ? " ws:" : ""}`,
-  "frame-ancestors 'none'",
+  `frame-ancestors ${frameAncestors}`,
   "base-uri 'self'",
   "form-action 'self'",
   "object-src 'none'",
 ].join("; ");
+const csp = cspFor("'none'");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -65,6 +66,15 @@ const nextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+        ],
+      },
+      // research reports are standalone pages shown inside our own page (same origin only); the report file stays out of the index so the page ranks, not the bare file
+      {
+        source: "/reports/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: cspFor("'self'") },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Robots-Tag", value: "noindex" },
         ],
       },
     ];

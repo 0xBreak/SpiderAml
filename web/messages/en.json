@@ -1211,5 +1211,13 @@
     "faq7a": "An address that the issuer unblocks drops out of the list, because we always take the latest event for each address. If an address you know was frozen before is not listed, it was most likely released; the transaction links on this page let you check the events yourself.",
     "faq8q": "What does frozen USDT mean?",
     "faq8a": "The issuer's smart contract blocks the address, so the tokens on it cannot be sent. The funds stay on the blockchain and the balance is still visible, but they cannot be moved until the issuer lifts the block."
+  },
+  "Research": {
+    "eyebrow": "Research",
+    "back": "All articles",
+    "mixersTitle": "$318 million through crypto mixers: 48 of 58 flagged depositors came via THORChain",
+    "mixersDesc": "November 2026: where money came from into mixers, where it went, and why a label on an address proves nothing by itself.",
+    "card": "Read the report",
+    "cardNote": "Research"
   }
 }
