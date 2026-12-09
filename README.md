@@ -19,7 +19,7 @@
 
 <p align="center"><b>English</b> &nbsp;|&nbsp; <a href="README.ru.md">Русский</a></p>
 
-<p align="center"><img src="assets/brand/stats.svg" alt="248K labelled addresses, 1,078 on official sanctions lists, 11.6K frozen by Tether and Circle, 9 networks" width="100%"></p>
+<p align="center"><img src="assets/brand/stats.svg" alt="1.6M labelled addresses, 1,130 on official sanctions lists, 12.4K frozen by Tether and Circle, 9 networks" width="100%"></p>
 
 <p align="center"><img src="docs/img/check.jpg" alt="Address check: score, reasons and sources" width="92%"></p>
 
@@ -149,13 +149,16 @@ Rules that keep the score honest:
 
 ## Data
 
-In production today: about **248,400 labelled addresses** (import of 7 November 2026).
+In production today: about **1.6 million labelled addresses** (1.89 million labels from 51 sources; counted on 9 December 2026).
 
-| | Addresses | What the label says |
+| | Addresses with a label of this level | What the label says |
 |---|---|---|
-| 🔴 Serious | ~25,100 | Official sanctions, exploits, phishing, issuer freezes. All 1,078 addresses on the official sanctions lists are here, and about 11,600 are blocked by Tether or Circle |
-| 🟡 Weak | ~39,200 | A signal from a public research dataset with no source per address: shown, never a high score |
-| ⚪ Neutral | ~184,200 | Who the address is (exchange, protocol, token), no risk |
+| 🔴 Critical (3) | ~24,200 | Official sanctions, exploits, phishing, issuer freezes. All addresses on the official sanctions lists (about 1,130) are here, and about 12,400 are blocked by Tether or Circle |
+| 🟠 Elevated (2) | ~550,700 | Scam datasets, mixers, and addresses with a direct transfer to or from a flagged address |
+| 🟡 Low (1) | ~398,500 | Indirect links to flagged addresses and weak signals from public research datasets: shown, never a high score |
+| ⚪ Neutral (0) | ~789,900 | Who the address is (exchange, protocol, token), no risk |
+
+One address can carry labels of several levels, so the rows add up to more than the total.
 
 Every label on a check page names its source with a link, and the admin panel shows the date of each dataset (when its publisher last changed it, not when we downloaded it), so an old snapshot cannot pass for fresh data.
 
