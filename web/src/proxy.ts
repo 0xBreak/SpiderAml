@@ -31,7 +31,7 @@ const isArticlePath = (path: string) => /^\/blog\/[^/]+\/?$/.test(path);
 const SHARE_BOT = /TelegramBot|WhatsApp|facebookexternalhit|Facebot|Twitterbot|Discordbot|Slackbot|vkShare|LinkedInBot|Viber|SkypeUriPreview/i;
 /** Pages that exist (with or without the /en prefix); anything else is a scanner guessing paths. */
 // every page of the site must be listed here: a browser request for any other path is recorded as a vulnerability scanner ("probe")
-const SITE_PAGES = /^(?:\/en)?(?:\/(?:check(?:\/pdf)?|token|whales|sanctions(?:\/(?:frozen|[A-Za-z0-9]{20,100}))?|frozen|services|send|report(?:\/status)?|terms|privacy|support|blog(?:\/[a-z0-9-]+)?))?\/?$/;
+const SITE_PAGES = /^(?:\/en)?(?:\/(?:check(?:\/pdf)?|token|whales|sanctions(?:\/(?:frozen|[A-Za-z0-9]{20,100}))?|frozen|services|send|report(?:\/status)?|terms|privacy|support|blog(?:\/[a-z0-9-]+)?|research(?:\/[a-z0-9-]+)?))?\/?$/;
 const CRAWLER = /bot|crawl|spider|slurp|preview|headless|wget|curl|python|go-http|httpclient/i;
 
 /** spideraml.com in production (set in docker-compose); empty locally, so dev on localhost is untouched. */
