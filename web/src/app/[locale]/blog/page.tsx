@@ -3,6 +3,7 @@ import { seo } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
 import { PageTitle } from "@/components/ui";
 import { PostCard } from "@/components/PostCard";
+import { ReportCard } from "@/components/ReportCard";
 import { allPosts } from "@/lib/blog";
 import type { Locale } from "@/i18n/routing";
 
@@ -28,6 +29,7 @@ export default async function Blog({ params }: { params: Promise<{ locale: strin
       {russianOnly && posts.length > 0 && <p className="text-sm text-silver-2">{t("russianOnly")}</p>}
       {posts.length === 0 && <p className="card p-5 text-sm text-silver-2">{t("empty")}</p>}
       <div className="grid gap-4 lg:grid-cols-2">
+        <ReportCard locale={locale} />
         {posts.map((p) => (
           <PostCard key={p.slug} post={p} locale={locale} />
         ))}
